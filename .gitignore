@@ -1,0 +1,15 @@
+# Config pessoal — cada contribuidor/usuário tem a sua própria.
+# Os arquivos .example.json são os templates versionados; veja README.
+config/workloads.json
+config/tools.json
+config/visualstudio.vssettings
+config/vsix/
+
+# Artefatos gerados em runtime — não são configuração, são saída.
+logs/*.log
+logs/*.generated.vsconfig
+reports/*.txt
+
+# Mantém as pastas no Git mesmo vazias
+!logs/.gitkeep
+!reports/.gitkeep

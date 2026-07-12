@@ -1,0 +1,8 @@
+{
+  "product": "Visual Studio Community 2026",
+  "productId": "Microsoft.VisualStudio.Product.Community",
+  "channelId": "VisualStudio.18.Release",
+  "version": "18.x",
+  "releaseDate": "2026-03-10",
+  "notes": "Atualize este arquivo se migrar para outro canal (ex.: Preview) ou outra edição (Professional/Enterprise). O install.ps1 valida compatibilidade contra workloads.json antes de instalar."
+}

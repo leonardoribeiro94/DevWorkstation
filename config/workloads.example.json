@@ -1,0 +1,27 @@
+{
+  "_comentario": "Copie este arquivo para workloads.json e personalize. workloads.json fica fora do Git (veja .gitignore) — é a sua config pessoal, não a do projeto.",
+  "productId": "Microsoft.VisualStudio.Product.Community",
+  "channelId": "VisualStudio.18.Release",
+  "workloads": [
+    "Microsoft.VisualStudio.Workload.NetWeb",
+    "Microsoft.VisualStudio.Workload.Data"
+  ],
+  "notes": "Exemplo: perfil sem Azure Development (sem legado Azure, infra em provedor externo). Adicione Microsoft.VisualStudio.Workload.Azure se seu caso precisar.",
+  "paths": {
+    "downloadCache": "D:\\VSDownloadCache",
+    "repos": "D:\\Repos"
+  },
+  "extensions": {
+    "install": [
+      "SonarSource.SonarLintforVisualStudio2022",
+      "GitHub.copilotvs"
+    ],
+    "optionalPrompt": [
+      "JetBrains.ReSharper"
+    ],
+    "doNotInstall": [
+      "Microsoft.ProductivityPowerTools2022",
+      "WholeTomato.VisualAssist"
+    ]
+  }
+}

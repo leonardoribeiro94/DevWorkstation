@@ -1,0 +1,67 @@
+{
+  "_comentario": "Copie este arquivo para tools.json e personalize (ex.: paths de disco, limites de RAM do WSL2 para o seu hardware). tools.json fica fora do Git (veja .gitignore).",
+  "git": {
+    "packageId": "Git.Git",
+    "notes": "Idempotência via 'git --version'. Se você já clonou este repo, o Git já está instalado — esta etapa importa mesmo é para provisionar uma máquina nova a partir do zip do projeto, sem depender de Git prévio."
+  },
+  "githubDesktop": {
+    "packageId": "GitHub.GitHubDesktop",
+    "enabled": true,
+    "notes": "GUI opcional sobre o Git. Idempotência via 'winget list' (não tem comando de terminal próprio para checar). enabled:false pula esta etapa sem remover a entrada do arquivo."
+  },
+  "vscodeMssql": {
+    "extensionId": "ms-mssql.mssql",
+    "enabled": true,
+    "notes": "Azure Data Studio foi aposentado pela Microsoft em 28/02/2026 (sem mais atualizações ou correções de segurança). A extensão MSSQL para VS Code é o caminho de substituição oficial recomendado pela própria Microsoft. Pré-requisito: VS Code já instalado (não é responsabilidade deste script). enabled:false pula esta etapa."
+  },
+  "dotnetSdks": {
+    "install": [
+      { "version": "8", "packageId": "Microsoft.DotNet.SDK.8" },
+      { "version": "10", "packageId": "Microsoft.DotNet.SDK.10" }
+    ],
+    "notes": "Ajuste as versões para o que seu(s) projeto(s) exigem. SDKs já vêm junto com o Visual Studio (Shared Components); esta etapa garante que existam mesmo sem VS instalado."
+  },
+  "docker": {
+    "packageId": "Docker.DockerDesktop",
+    "enabled": true,
+    "notes": "Exemplo: uso exclusivamente local de dev (bancos/filas via Compose). Ajuste conforme sua infraestrutura real. enabled:false pula esta etapa.",
+    "diskImageLocation": "D:\\DockerData",
+    "wslConfig": {
+      "memory": "6GB",
+      "processors": 4,
+      "swap": "2GB"
+    }
+  },
+  "windowsTerminal": {
+    "packageId": "Microsoft.WindowsTerminal",
+    "enabled": true,
+    "setDefaultProfileToPwsh": true,
+    "notes": "Fonte é a variante Nerd Font de Cascadia Code — necessária para os ícones/glyphs do tema do Oh My Posh renderizarem (ver shell.ohMyPosh). Perfil leve: sem acrílico/transparência (menor custo de renderização em notebooks). startingDirectory usa o mesmo path de paths.repos do workloads.json. setDefaultProfileToPwsh garante que novas abas abram no PowerShell 7 (onde o Oh My Posh é configurado), não no Windows PowerShell 5.1.",
+    "font": {
+      "family": "CaskaydiaCove Nerd Font Mono",
+      "size": 11
+    },
+    "lightweight": {
+      "useAcrylic": false,
+      "opacity": 100
+    }
+  },
+  "shell": {
+    "ohMyPosh": {
+      "packageId": "JanDeDobbeleer.OhMyPosh",
+      "enabled": true,
+      "theme": "jandedobbeleer",
+      "notes": "Tema padrão do próprio Oh My Posh — bem testado, moderado (não é o mais minimalista nem o mais carregado). Troque o nome do tema livremente; a lista completa fica em $env:POSH_THEMES_PATH depois de instalado."
+    },
+    "nerdFont": {
+      "ohMyPoshFontName": "CascadiaCode",
+      "installedFontNamePattern": "CaskaydiaCove",
+      "notes": "Instalado via 'oh-my-posh font install' (mais confiável que instalar fonte manualmente) — precisa do Oh My Posh já instalado. Precisa bater com windowsTerminal.font.family para os glyphs renderizarem certo."
+    },
+    "psReadLine": {
+      "enabled": true,
+      "predictionViewStyle": "ListView",
+      "notes": "PSReadLine já vem embutido no PowerShell 7 — sem instalação nova, só configuração via $PROFILE. Sugestões preditivas baseadas em histórico de comandos, exigem PSReadLine >= 2.2.0 (checado em runtime antes de aplicar)."
+    }
+  }
+}
